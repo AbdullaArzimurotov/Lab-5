@@ -1,0 +1,33 @@
+module: ToDoListManager
+
+non_functional_requirements:
+  - id: NFR-1
+    desc: "Идентификаторы задач уникальны"
+  - id: NFR-2
+    desc: "Статус задачи: 'Не выполнена' или 'Выполнена'"
+
+methods:
+  - name: AddTask
+    req_functional: ["1"]
+    req_non_functional: ["NFR-1"]
+    signature: "void AddTask(string description)"
+    pre: "description != null"
+    post: "Count = old(Count) + 1"
+    equivalence_classes:
+      - case: "Valid description"
+        inputs: ['"Buy milk"']
+        expected: "Task added"
+      - case: "Empty string"
+        inputs: ['""']
+        expected: "ArgumentException"
+
+  - name: GetTasks
+    req_functional: ["4"]
+    req_non_functional: ["NFR-2"]
+    signature: "string[] GetTasks()"
+    pre: "true"
+    post: "Returns formatted strings"
+    equivalence_classes:
+      - case: "Empty list"
+        inputs: []
+        expected: "Array length 0"
